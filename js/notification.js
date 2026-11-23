@@ -28,6 +28,21 @@
 		+ '</svg>';
 
 	/**
+	 * Meldungen ohne Ziel tragen für den Desktop-Client die Startadresse der
+	 * Instanz. In der Glocke wäre das ein Verweis auf die Seite, auf der man schon ist.
+	 */
+	var zeigtAufStart = function(url) {
+		if (typeof url !== 'string' || url === '') {
+			return true;
+		}
+		var a = document.createElement('a');
+		a.href = url;
+		return a.host === window.location.host
+			&& a.pathname.replace(/\/+$/, '') === OC.getRootPath()
+			&& a.search === '' && a.hash === '';
+	};
+
+	/**
 	 * Nur http(s) und Pfade der eigenen Instanz.
 	 */
 	var istSicher = function(url) {
@@ -49,7 +64,7 @@
 		this.object_id = jsonData.object_id;
 		this.subject = jsonData.subject || '';
 		this.message = jsonData.message || '';
-		this.link = jsonData.link || '';
+		this.link = zeigtAufStart(jsonData.link) ? '' : jsonData.link;
 		this.icon = jsonData.icon || '';
 		this.actions = jsonData.actions || [];
 		this.notification_id = jsonData.notification_id;

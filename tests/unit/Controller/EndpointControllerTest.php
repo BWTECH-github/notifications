@@ -508,11 +508,13 @@ class EndpointControllerTest extends TestCase {
 	}
 
 	/**
-	 * Ohne Link kein Verweis auf die Startseite.
+	 * Ohne Link die Startadresse, damit ein Klick im Desktop-Client die Weboberfläche öffnet.
 	 */
-	public function testGetAbsoluteLinkKeepsEmptyLink() {
-		$this->urlGenerator->expects($this->never())
-			->method('getAbsoluteUrl');
-		$this->assertSame('', $this->invokePrivate($this->getController(), 'getAbsoluteLink', ['']));
+	public function testGetAbsoluteLinkWithoutLinkIsStartAddress() {
+		$this->urlGenerator->expects($this->once())
+			->method('getAbsoluteUrl')
+			->with('')
+			->willReturn('http://localhost/');
+		$this->assertSame('http://localhost/', $this->invokePrivate($this->getController(), 'getAbsoluteLink', ['']));
 	}
 }

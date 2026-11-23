@@ -227,13 +227,9 @@ class EndpointController extends OCSController {
 	 * @return string
 	 */
 	protected function getAbsoluteLink(string $link) {
-		// Ohne Link bleibt es ohne Link. getAbsoluteURL('') lieferte die
-		// Startseite der Instanz, und die Glocke machte jeden Betreff zum
-		// Verweis dorthin.
-		if ($link === '') {
-			return '';
-		}
-
+		// Ohne Link liefert getAbsoluteURL('') die Startadresse der Instanz.
+		// Der Desktop-Client öffnet beim Klick genau diese Adresse; ein leerer
+		// Link öffnete dort nichts. Die Glocke im Web blendet ihn aus.
 		$urlComponents = \parse_url($link);
 
 		// Check if already absolute
